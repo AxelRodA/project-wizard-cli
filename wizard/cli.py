@@ -30,8 +30,17 @@ from wizard.runtime_checker import build_runtime_selection
 from wizard.validators import validate_project_name
 from wizard.version_matrix import RECOMMENDED_FRAMEWORK_VERSIONS
 
-app = typer.Typer(help="Generador interactivo y extensible de proyectos.")
+app = typer.Typer(
+    help="Generador interactivo y extensible de proyectos.",
+    no_args_is_help=True,
+    add_completion=False,
+)
 console = Console()
+
+
+@app.callback()
+def main() -> None:
+    """Project Wizard CLI."""
 
 
 @app.command()
