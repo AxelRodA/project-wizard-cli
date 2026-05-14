@@ -26,6 +26,8 @@ def _pause() -> None:
 if __name__ == "__main__":
     try:
         app()
+        if len(sys.argv) == 1:
+            _pause()
     except SystemExit:
         raise
     except KeyboardInterrupt:
