@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\JsonResponse;
+
+class HealthController extends Controller
+{
+    public function __invoke(): JsonResponse
+    {
+        return response()->json([
+            'status' => 'ok',
+            'service' => '{{ config.project_name }}',
+{% if has_database %}
+            'database' => 'configured',
+{% endif %}
+        ]);
+    }
+}

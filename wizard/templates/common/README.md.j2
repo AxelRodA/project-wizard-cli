@@ -1,0 +1,121 @@
+# {{ config.project_name }}
+
+{{ config.description }}
+
+## Stack seleccionado
+
+- IA: {{ config.ai.provider if config.ai.enabled else "No" }}
+- Docker: {{ "Sí" if config.docker.enabled else "No" }}
+- Backend: {{ config.backend.language }} + {{ config.backend.framework }} {{ config.backend.version }}
+- Frontend: {{ config.frontend.framework if config.frontend.enabled else "No" }}
+- CSS/UI: {{ config.css.framework }} {{ config.css.version or "" }}
+- Package manager: {{ config.package_manager or "N/A" }}
+
+## Versiones seleccionadas
+
+{% if config.runtime.python %}
+- Python: {{ config.runtime.python.selected_version or config.runtime.python.recommended }}
+{% endif %}
+{% if config.runtime.node %}
+- Node.js: {{ config.runtime.node.selected_version or config.runtime.node.recommended }}
+{% endif %}
+{% if config.runtime.php %}
+- PHP: {{ config.runtime.php.selected_version or config.runtime.php.recommended }}
+{% endif %}
+
+## Bases de datos
+
+{% if databases %}
+{% for database in databases %}
+- {{ database.engine }} ({{ database.name }})
+{% endfor %}
+{% else %}
+- Sin base de datos
+{% endif %}
+
+## Variables de entorno
+
+Revisa `.env.example`. No se generaron secretos reales.
+
+## Cómo ejecutar
+
+### Backend
+
+{% if config.backend.framework == "FastAPI" %}
+```powershell
+cd backend
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+{% elif config.backend.framework == "Flask" %}
+```powershell
+cd backend
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python run.py
+```
+{% elif config.backend.framework == "Express" and config.backend.language == "TypeScript" %}
+```powershell
+cd backend
+{{ config.package_manager or "npm" }} install
+{{ config.package_manager or "npm" }} run dev
+```
+{% elif config.backend.framework == "Laravel" %}
+```powershell
+cd backend
+composer install
+php artisan serve
+```
+{% else %}
+Revisa la plantilla base del backend e instala dependencias manualmente.
+{% endif %}
+
+### Frontend
+
+{% if config.frontend.framework == "React + Vite" %}
+```powershell
+cd frontend
+{{ config.package_manager or "npm" }} install
+{{ config.package_manager or "npm" }} run dev
+```
+{% elif config.frontend.framework == "Laravel Blade" %}
+El frontend está integrado en Laravel Blade.
+{% else %}
+Revisa la carpeta `frontend` si fue generada.
+{% endif %}
+
+### Docker
+
+{% if config.docker.enabled %}
+```powershell
+docker compose up --build
+```
+{% else %}
+Docker está desactivado para este proyecto.
+{% endif %}
+
+## Endpoint health
+
+`GET /health`
+
+Respuesta esperada:
+
+```json
+{
+  "status": "ok",
+  "service": "{{ config.project_name }}"
+}
+```
+
+## Advertencias
+
+{% if config.warnings %}
+{% for warning in config.warnings %}
+- {{ warning }}
+{% endfor %}
+{% else %}
+- Sin advertencias registradas.
+{% endif %}

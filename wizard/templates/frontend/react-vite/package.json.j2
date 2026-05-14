@@ -1,0 +1,32 @@
+{
+  "name": "{{ config.project_name }}-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "engines": {
+    "node": ">=22",
+    "npm": ">=10"
+  },
+  "dependencies": {
+    "react": "{{ config.frontend.react_version or '^19.0.0' }}",
+    "react-dom": "{{ config.frontend.react_version or '^19.0.0' }}"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.3",
+    "@types/react-dom": "^19.0.2",
+    "@vitejs/plugin-react": "^4.3.3",
+    "typescript": "^5.6.3",
+    "vite": "{{ config.frontend.vite_version or '^6.0.7' }}"
+{% if config.css.framework == "Tailwind CSS" or config.css.framework in ["Flowbite", "DaisyUI", "shadcn/ui"] %}
+    ,
+    "tailwindcss": "{{ config.css.version if config.css.framework == 'Tailwind CSS' else '^3.4.13' }}",
+    "postcss": "^8.4.47",
+    "autoprefixer": "^10.4.20"
+{% endif %}
+  }
+}

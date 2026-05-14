@@ -1,0 +1,35 @@
+import { useState } from "react";
+
+import { getHealth } from "../api/client";
+import { StackCard } from "../components/StackCard";
+
+export default function Home() {
+  const [status, setStatus] = useState<string>("pendiente");
+
+  async function handleCheck() {
+    try {
+      const data = await getHealth();
+      setStatus(data.status);
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  return (
+    <main className="page-shell">
+      <section className="hero">
+        <p className="eyebrow">Project Wizard</p>
+        <h1>{{ config.project_name }}</h1>
+        <p>{{ config.description }}</p>
+        <button onClick={handleCheck}>Consultar /health</button>
+        <p>Estado backend: {status}</p>
+      </section>
+      <section className="stack-grid">
+        <StackCard title="Backend" value="{{ config.backend.language }} + {{ config.backend.framework }}" />
+        <StackCard title="Frontend" value="{{ config.frontend.framework }}" />
+        <StackCard title="CSS" value="{{ config.css.framework }}" />
+        <StackCard title="Docker" value="{{ 'Sí' if config.docker.enabled else 'No' }}" />
+      </section>
+    </main>
+  );
+}

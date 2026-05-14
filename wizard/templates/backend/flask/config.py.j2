@@ -1,0 +1,5 @@
+import os
+
+
+class Config:
+    PROJECT_NAME = os.getenv("PROJECT_NAME", "{{ config.project_name }}")

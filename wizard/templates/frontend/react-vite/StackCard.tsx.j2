@@ -1,0 +1,13 @@
+type StackCardProps = {
+  title: string;
+  value: string;
+};
+
+export function StackCard({ title, value }: StackCardProps) {
+  return (
+    <article className="stack-card">
+      <span>{title}</span>
+      <strong>{value}</strong>
+    </article>
+  );
+}

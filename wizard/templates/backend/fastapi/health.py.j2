@@ -1,0 +1,15 @@
+from fastapi import APIRouter
+
+router = APIRouter()
+
+
+@router.get("/health")
+def health() -> dict[str, str]:
+    response = {
+        "status": "ok",
+        "service": "{{ config.project_name }}",
+    }
+{% if has_database %}
+    response["database"] = "configured"
+{% endif %}
+    return response

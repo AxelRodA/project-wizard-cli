@@ -1,0 +1,13 @@
+import { Router } from "express";
+
+export const healthRouter = Router();
+
+healthRouter.get("/", (_req, res) => {
+  res.json({
+    status: "ok",
+    service: "{{ config.project_name }}",
+{% if has_database %}
+    database: "configured",
+{% endif %}
+  });
+});

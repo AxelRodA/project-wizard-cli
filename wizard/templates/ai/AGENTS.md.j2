@@ -1,0 +1,50 @@
+# AGENTS
+
+## Arquitectura del proyecto
+
+- Respetar la estructura backend/frontend generada.
+- Usar la configuración guardada en `project.config.json`.
+
+## Reglas generales
+
+- No sobrescribir archivos importantes sin confirmación.
+- No usar credenciales reales.
+- No usar versiones `latest`.
+- No romper la separación entre backend, frontend y Docker.
+
+## Backend
+
+- Mantener endpoint `GET /health`.
+- Seguir convenciones del framework seleccionado.
+
+## Frontend
+
+- Consumir el backend mediante cliente centralizado.
+- Mantener pantalla inicial de estado del stack.
+
+## Base de datos
+
+- No guardar secretos reales.
+- Respetar variables de entorno de `.env.example`.
+
+## Docker
+
+- No usar imágenes `latest`.
+- Mantener servicios separados.
+
+## Seguridad
+
+- No exponer tokens.
+- No commitear secretos.
+
+## Testing
+
+- Agregar pruebas sin romper el stack base.
+
+## Commits
+
+- Usar mensajes claros y atómicos.
+
+## Documentación
+
+- Mantener README y configuración sincronizados.

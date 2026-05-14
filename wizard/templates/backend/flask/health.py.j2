@@ -1,0 +1,15 @@
+from flask import Blueprint, jsonify
+
+health_bp = Blueprint("health", __name__)
+
+
+@health_bp.get("/health")
+def health():
+    payload = {
+        "status": "ok",
+        "service": "{{ config.project_name }}",
+    }
+{% if has_database %}
+    payload["database"] = "configured"
+{% endif %}
+    return jsonify(payload)

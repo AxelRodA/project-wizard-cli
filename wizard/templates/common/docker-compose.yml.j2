@@ -1,0 +1,46 @@
+version: "3.9"
+
+services:
+{% for service in compose_services %}
+  {{ service.name }}:
+{% if service.kind == "app" %}
+    build:
+      context: {{ service.context }}
+      dockerfile: {{ service.dockerfile }}
+{% else %}
+    image: {{ service.image }}
+{% endif %}
+    ports:
+      - "{{ service.port }}"
+{% if service.name in ["postgres", "mysql", "mongodb", "redis"] %}
+{% if service.name == "postgres" %}
+    environment:
+      POSTGRES_USER: app_user
+      POSTGRES_PASSWORD: change_me
+      POSTGRES_DB: app_db
+{% elif service.name == "mysql" %}
+    environment:
+      MYSQL_ROOT_PASSWORD: change_me
+      MYSQL_DATABASE: app_db
+      MYSQL_USER: app_user
+      MYSQL_PASSWORD: change_me
+{% elif service.name == "mongodb" %}
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: app_user
+      MONGO_INITDB_ROOT_PASSWORD: change_me
+{% endif %}
+    volumes:
+      - {{ service.name }}_data:{{ service.volume_path }}
+{% endif %}
+    networks:
+      - app_net
+{% endfor %}
+
+networks:
+  app_net:
+    driver: bridge
+
+volumes:
+{% for service in compose_services if service.name in ["postgres", "mysql", "mongodb", "redis"] %}
+  {{ service.name }}_data:
+{% endfor %}

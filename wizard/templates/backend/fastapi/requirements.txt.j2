@@ -1,0 +1,9 @@
+fastapi=={{ config.backend.version }}
+uvicorn[standard]==0.30.6
+{% if databases %}
+sqlalchemy==2.0.36
+{% endif %}
+{% if databases and databases[0].engine == "PostgreSQL" %}
+psycopg2-binary==2.9.9
+alembic==1.13.3
+{% endif %}
